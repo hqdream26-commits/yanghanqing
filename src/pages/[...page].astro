@@ -10,9 +10,15 @@ import "@/styles/banner-home.css";
 import { getSortedPosts } from "@/utils/content-utils";
 export const getStaticPaths = (async ({ paginate }) => {
 	const allBlogPosts = await getSortedPosts();
+	// 只调整首页及其分页中的分类顺序，保留各组原有的文章顺序。
+	const isThoughtPost = (post: (typeof allBlogPosts)[number]) =>
+		post.data.category === "哲学随想";
+	const homePosts = allBlogPosts.sort(
+		(a, b) => Number(isThoughtPost(b)) - Number(isThoughtPost(a)),
+	);
 	// 使用配置中的文章数量
 	const pageSize = siteConfig.pagination.postsPerPage;
-	return paginate(allBlogPosts, { pageSize });
+	return paginate(homePosts, { pageSize });
 }) satisfies GetStaticPaths;
 // https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
 
