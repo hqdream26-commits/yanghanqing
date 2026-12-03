@@ -2,12 +2,16 @@
 import EncryptedContent from "./EncryptedContent.astro";
 
 interface Props {
-	password: string;
+	password?: string;
 	slug: string;
 	hint?: string;
 }
+
+const { password, slug, hint } = Astro.props;
 ---
 
-<EncryptedContent {...Astro.props}>
-  <slot />
-</EncryptedContent>
+{password ? (
+	<EncryptedContent password={password} slug={slug} hint={hint}>
+		<slot />
+	</EncryptedContent>
+) : <slot />}

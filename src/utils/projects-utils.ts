@@ -1,9 +1,24 @@
 import { getImage } from "astro:assets";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import { siteConfig } from "../config/siteConfig";
 import { loadLocalImage } from "./schema-image";
 import { getFileDirFromPath, url } from "./url-utils";
+
+export function getProjectThumbnailSource(src: string): string | undefined {
+	if (
+		!src.startsWith("/assets/images/projects/") ||
+		!/\.(?:png|jpe?g)$/i.test(src) ||
+		src.split("/").some((part) => part === ".." || part.includes("\\"))
+	) {
+		return;
+	}
+
+	const file = join(process.cwd(), "public", src);
+	return existsSync(file) ? file : undefined;
+}
 
 /**
  * 项目封面/图：把原始 src 解析为可加载的同源 URL。

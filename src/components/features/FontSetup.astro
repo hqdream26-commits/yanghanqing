@@ -8,8 +8,8 @@
  *
  * 字体的 fallback 由各字体定义中的 fallbacks 字段控制（Astro Font API 处理），
  */
-import { Font } from "astro:assets";
-import { fontConfig } from "@/config";
+import { type CssVariable, Font } from "astro:assets";
+import { fontConfig, fontsList } from "@/config";
 import { collectUsedFontCssVars } from "@/utils/fontHelper";
 
 // 使用共享的工具函数收集所有需要加载的 CSS 变量名（selected + 各区域字体，去重）
@@ -17,6 +17,9 @@ import { collectUsedFontCssVars } from "@/utils/fontHelper";
 const allCssVars = fontConfig.enable
 	? collectUsedFontCssVars(fontConfig)
 	: new Set<string>();
+const registeredVars = Array.from(allCssVars).filter(
+	(variable): variable is CssVariable => fontsList.some((font) => font.cssVariable === variable),
+);
 
 // 统一解析 selected 为数组（用于后续 body font-family 和 preload 判断）
 const selectedIds: string[] =
@@ -61,9 +64,9 @@ const codeFontFamily = codeFontVar
 ---
 
 <!-- Astro Font API: 自动下载、缓存并生成优化的 @font-face -->
-{Array.from(allCssVars).map((cssVar) => (
+{registeredVars.map((cssVar) => (
   <Font
-    cssVariable={cssVar as any}
+    cssVariable={cssVar}
     preload={selectedFontVars.includes(cssVar)}
   />
 ))}

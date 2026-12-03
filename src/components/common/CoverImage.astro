@@ -13,6 +13,7 @@ import { url } from "@/utils/url-utils";
 interface Props {
 	id?: string;
 	src: string;
+	displaySrc?: string;
 	class?: string;
 	alt?: string;
 	position?: string;
@@ -29,6 +30,7 @@ interface Props {
 const {
 	id,
 	src,
+	displaySrc = src,
 	alt,
 	position = "center",
 	basePath = "/",
@@ -127,7 +129,7 @@ const remoteReferrerPolicy =
 	<!-- 远程图片 -->
 	{!isLocal && (
 		<img
-			src={isPublic ? url(src) : src}
+			src={isPublic ? url(displaySrc) : displaySrc}
 			alt={alt || ""}
 			class={imageClass}
 			style={imageStyle}

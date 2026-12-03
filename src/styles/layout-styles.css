@@ -22,39 +22,11 @@
     }
 }
 
-/* 移动端横幅优化 - 小屏手机 (320px - 480px) */
-@media (max-width: 480px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
-    #wallpaper-wrapper:not(.mobile-hide-banner) {
-        height: 65vh !important;
-        top: 0 !important;
-        transform: none !important;
-    }
-}
-
-/* 移动端横幅优化 - 大屏手机 (481px - 640px) */
-@media (min-width: 481px) and (max-width: 640px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
-    #wallpaper-wrapper:not(.mobile-hide-banner) {
-        height: 65vh !important;
-        top: 0 !important;
-        transform: none !important;
-    }
-}
-
-/* 移动端横幅优化 - 超大屏手机/小平板 (641px - 767px) */
-@media (min-width: 641px) and (max-width: 767px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
-    #wallpaper-wrapper:not(.mobile-hide-banner) {
-        height: 65vh !important;
-        top: 0 !important;
-        transform: none !important;
-    }
-}
-
-/* 平板设备横幅优化 (768px - 1023px) - Tailwind md 断点 */
-@media (min-width: 768px) and (max-width: 1023px) {
-    /* Banner wrapper 高度统一 65vh，让主内容区自然覆盖约 10% 横幅 */
+/* 手机和平板共用横幅高度 */
+@media (max-width: 480px),
+       (min-width: 481px) and (max-width: 640px),
+       (min-width: 641px) and (max-width: 767px),
+       (min-width: 768px) and (max-width: 1023px) {
     #wallpaper-wrapper:not(.mobile-hide-banner) {
         height: 65vh !important;
         top: 0 !important;

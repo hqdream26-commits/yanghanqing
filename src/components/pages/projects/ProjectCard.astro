@@ -5,7 +5,11 @@ import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
-import { getProjectStatusMeta, resolveLinkIcon } from "@/utils/projects-utils";
+import {
+	getProjectStatusMeta,
+	getProjectThumbnailSource,
+	resolveLinkIcon,
+} from "@/utils/projects-utils";
 import { url } from "@/utils/url-utils";
 
 interface Props {
@@ -33,6 +37,9 @@ const {
 } = Astro.props;
 
 const detailUrl = url(`/projects/${id}/`);
+const thumbnail = getProjectThumbnailSource(image)
+	? `/project-covers/${id}.webp`
+	: undefined;
 
 // 状态元数据（标准 key → 本地化 + 配色）
 const statusMeta = status ? getProjectStatusMeta(status) : null;
@@ -61,6 +68,7 @@ const coverClass = gridCoverFullWidth
     {image ? (
       <CoverImage
         src={image}
+        displaySrc={thumbnail}
         basePath={basePath}
         alt={title}
         class="w-full h-full transition-transform duration-300 group-hover:scale-110"
