@@ -157,12 +157,12 @@ const logoVariants = await Promise.all(
     </script>
     <div class:list={[
         className,
-        "overflow-visible! h-18 px-4"
+        "overflow-visible! h-18 px-2 sm:px-4"
     ]}>
-        <div class="mx-auto h-full w-full max-w-(--page-width) grid grid-cols-[auto_minmax(0,1fr)_auto] items-center">
-            <a href={url('/')} class="btn-plain scale-animation rounded-lg h-13 px-3 md:px-5 font-bold active:scale-95">
+        <div class="navbar-grid mx-auto h-full w-full max-w-(--page-width) grid items-center">
+            <a href={url('/')} class="btn-plain scale-animation rounded-lg h-13 min-w-0 px-1 sm:px-3 md:px-5 font-bold active:scale-95">
                 <div class:list={[
-                    "flex flex-row items-center text-md",
+                    "navbar-brand flex min-w-0 flex-row items-center text-md",
                     siteConfig.navbar.followTheme ? "text-(--primary)" : "dark:text-white text-black"
                 ]} style="font-family: var(--font-navbar-title, inherit)">
                                     {logoConfig?.type === "icon" ? (
@@ -186,11 +186,11 @@ const logoVariants = await Promise.all(
                                     ) : (
                                         <Icon name="material-symbols:home-pin-outline" class="navbar-logo text-[1.75rem] mb-1 mr-2" />
                                     )}
-                    {navbarTitle}
+                    <span class="truncate">{navbarTitle}</span>
                 </div>
             </a>
             <div class:list={[
-                "hidden lg:flex items-center space-x-1 col-start-2",
+                "navbar-links items-center space-x-1 col-start-2",
                 isNavbarMenuCentered
                     ? "justify-center"
                     : "justify-start pl-2"
@@ -199,7 +199,7 @@ const logoVariants = await Promise.all(
                     return <DropdownMenu link={l} />;
                 })}
             </div>
-            <div class="flex col-start-3 justify-self-end">
+            <div class="navbar-actions flex justify-self-end">
                 <!--<SearchPanel client:load>-->
                 <Search
                     client:load
@@ -228,7 +228,7 @@ const logoVariants = await Promise.all(
                 )}
                 {/* @ts-ignore */}
                 <LightDarkSwitch client:load></LightDarkSwitch>
-                <button aria-label="Menu" aria-controls="nav-menu-panel" aria-expanded="false" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 lg:hidden!" id="nav-menu-switch">
+                <button aria-label="Menu" aria-controls="nav-menu-panel" aria-expanded="false" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90" id="nav-menu-switch">
                     <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>
                 </button>
             </div>
@@ -244,7 +244,7 @@ const logoVariants = await Promise.all(
 
 <script>
 function loadButtonScript() {
-    function normalizeNavPath(value) {
+    function normalizeNavPath(value: string) {
         try {
             var parsed = new URL(value, window.location.href);
             var path = parsed.pathname;
@@ -254,7 +254,7 @@ function loadButtonScript() {
         }
     }
 
-    function isNavPathActive(href) {
+    function isNavPathActive(href: string) {
         var currentPath = normalizeNavPath(window.location.pathname);
         var linkPath = normalizeNavPath(href);
         if (!linkPath) return false;

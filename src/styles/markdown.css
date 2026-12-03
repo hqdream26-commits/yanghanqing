@@ -222,3 +222,26 @@ body.wallpaper-transparent .custom-md {
   }
 }
 
+@media (max-width: 767px) {
+  body.wallpaper-transparent #post-container {
+    --reading-surface: color-mix(in srgb, var(--card-bg) 82%, transparent);
+    background-image: linear-gradient(var(--reading-surface), var(--reading-surface));
+  }
+
+  .custom-md.markdown-content {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .custom-md .horizontal-scroll-container > table {
+    width: 100%;
+  }
+
+  .custom-md :is(th, td) {
+    min-width: 4.5rem;
+    padding: 0.5rem;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+

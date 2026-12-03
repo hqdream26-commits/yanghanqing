@@ -150,7 +150,7 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         top: 0;
         right: 0;
         bottom: 0;
-        width: min(70vw, 340px);
+        width: min(calc(100% - 2rem), 340px);
         display: flex;
         flex-direction: column;
         background: var(--card-bg);
@@ -193,7 +193,7 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 20px 16px 12px 24px;
+        padding: max(16px, env(safe-area-inset-top)) 16px 12px 24px;
         flex-shrink: 0;
     }
     .mobile-menu-title {
@@ -206,8 +206,8 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         text-overflow: ellipsis;
     }
     .mobile-menu-close {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         border-radius: var(--radius-lg);
         flex-shrink: 0;
         display: flex;
@@ -226,7 +226,8 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         flex: 1;
         overflow-y: auto;
         overscroll-behavior: contain;
-        padding: 8px 12px 16px;
+        min-height: 0;
+        padding: 8px 12px max(16px, env(safe-area-inset-bottom));
         display: flex;
         flex-direction: column;
         gap: 6px;

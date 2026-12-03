@@ -62,13 +62,12 @@ const coverPositionClass =
 </div>
 
 <!-- 立即执行脚本：防止刷新时的布局闪烁 -->
-<script is:inline define:vars={{ defaultLayout, mobileDefaultLayout, columnWidth }}>
+<script is:inline define:vars={{ defaultLayout, mobileDefaultLayout }}>
   (function() {
     const savedLayout = localStorage.getItem('postListLayout');
     // 根据视口宽度确定有效的默认布局
     const effectiveDefault = window.innerWidth < 780 ? mobileDefaultLayout : defaultLayout;
-    // 低于380px强制网格模式
-    const effectiveLayout = window.innerWidth < 380 ? 'grid' : (savedLayout || effectiveDefault);
+    const effectiveLayout = savedLayout || effectiveDefault;
 
     if (effectiveLayout !== defaultLayout) {
       const container = document.getElementById('post-list-container');
@@ -109,15 +108,7 @@ const coverPositionClass =
 
     // 根据视口宽度确定有效的默认布局
     const effectiveDefault = window.innerWidth < 780 ? mobileDefaultLayout : defaultLayout;
-    let currentLayout = savedLayout || effectiveDefault;
-
-    // 低于380px强制网格模式
-    if (window.innerWidth < 380) {
-      currentLayout = "grid";
-    }
-
-    // 应用布局
-    updatePostListLayout(currentLayout);
+    updatePostListLayout(savedLayout || effectiveDefault);
   }
 
   function updatePostListLayout(layout: string) {
@@ -338,23 +329,20 @@ const coverPositionClass =
     gap: 1rem;
   }
 
-  /* 移动端列表模式下缩小元数据 */
   @media (max-width: 767px) {
-    .list-mode .post-meta-root {
-      transform: scale(0.72) !important;
-      transform-origin: top left !important;
-      margin-bottom: 0.25rem !important;
-      width: 139% !important;
+    .post-grid-auto {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--post-card-min-width, 320px)), 1fr));
     }
-    .list-mode .post-meta.card-header-meta {
-      transform: scale(0.9) !important;
-      width: 111% !important;
-      margin-bottom: 0.5rem !important;
-      gap: 0.5rem !important;
+
+    .list-mode .card-header-meta {
+      gap: 0.35rem 0.75rem;
+      margin-bottom: 0.75rem;
     }
-    .list-mode :global(.post-meta) {
-      margin-bottom: 0.25rem !important;
-      gap: 0.25rem !important;
+
+    .list-mode .card-header-meta .meta-icon {
+      width: 1.6rem;
+      height: 1.6rem;
+      margin-right: 0.35rem;
     }
   }
 </style>
@@ -462,6 +450,12 @@ const coverPositionClass =
   #post-list-container.grid-mode :global(.post-meta .pinned-btn .text-sm) {
     font-size: 0.875rem !important;
     line-height: 1.25rem !important;
+  }
+
+  @media (max-width: 767px) {
+    #post-list-container.grid-mode :global(.no-cover .post-card-content) {
+      padding-right: var(--grid-card-padding, 1rem) !important;
+    }
   }
 
 </style>

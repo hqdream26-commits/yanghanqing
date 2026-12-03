@@ -293,6 +293,36 @@ body.wallpaper-transparent #navbar-wrapper #navbar[data-full-width="true"] > div
     --navbar-panel-inset: calc(1rem + max(0px, (100% - 2rem - var(--page-width)) / 2));
 }
 
+#navbar .navbar-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+#navbar .navbar-actions {
+    grid-column-start: 2;
+}
+
+#navbar :is(.navbar-links, #search-bar) {
+    display: none;
+}
+
+@media (min-width: 1024px) and (pointer: fine), (min-width: 1280px) {
+    #navbar .navbar-grid {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    #navbar .navbar-actions {
+        grid-column-start: 3;
+    }
+
+    #navbar :is(.navbar-links, #search-bar) {
+        display: flex;
+    }
+
+    #navbar :is(#search-switch, #search-bar-inside, #nav-menu-switch) {
+        display: none;
+    }
+}
+
 #navbar > div #search-panel,
 #navbar > div #display-setting {
     right: var(--navbar-panel-inset);
@@ -304,8 +334,45 @@ body.wallpaper-transparent #navbar-wrapper #navbar[data-full-width="true"] > div
 }
 
 @media (max-width: 767px) {
+    #navbar > div {
+        --navbar-panel-inset: 0.5rem;
+    }
+
+    body.wallpaper-transparent #navbar.navbar-sticky-shadow > div {
+        --navbar-reading-surface: color-mix(in srgb, var(--card-bg) 90%, transparent);
+        background-image: linear-gradient(var(--navbar-reading-surface), var(--navbar-reading-surface));
+    }
+
     #navbar > div #search-panel {
         left: var(--navbar-panel-inset);
+    }
+
+    #navbar > div :is(#display-setting, #music-nav-panel) {
+        right: var(--navbar-panel-inset);
+        max-width: calc(100% - 2 * var(--navbar-panel-inset));
+    }
+
+    #navbar > div #display-setting {
+        max-height: min(80vh, calc(100vh - 5.75rem));
+        max-height: min(80dvh, calc(100dvh - 5.75rem));
+        overscroll-behavior: contain;
+    }
+
+    #navbar :is(#search-switch, #music-player-switch, #display-settings-switch, #scheme-switch, #nav-menu-switch) {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+    #navbar .navbar-grid > a {
+        max-width: 100%;
+        justify-self: start;
+    }
+
+    #navbar .navbar-brand .navbar-logo {
+        flex-shrink: 0;
+        font-size: 1.25rem;
+        margin: 0 0.35rem 0 0;
     }
 }
 

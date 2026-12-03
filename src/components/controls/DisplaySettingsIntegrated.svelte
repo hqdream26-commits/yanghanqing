@@ -472,14 +472,6 @@ function checkScreenSize() {
 	isSmallScreen = window.innerWidth < 1200;
 	isMobileWidth = window.innerWidth < 780;
 	isMobileViewport = window.innerWidth < 1024;
-	// 低于380px强制网格模式
-	if (window.innerWidth < 380 && currentLayout === "list") {
-		currentLayout = "grid";
-		const event = new CustomEvent("layoutChange", {
-			detail: { layout: "grid" },
-		});
-		window.dispatchEvent(event);
-	}
 }
 
 function updateRangeProgress(input: HTMLInputElement) {

@@ -470,4 +470,37 @@ const minutes = remarkPluginFrontmatter.minutes;
   :global(.grid-mode) .post-card-enter-btn {
     display: flex !important;
   }
+
+  @media (max-width: 767px) {
+    .post-card-title {
+      overflow-wrap: anywhere;
+    }
+
+    :global(.list-mode) .post-card-title {
+      font-size: 18px !important;
+      line-height: 1.4 !important;
+    }
+
+    :global(.list-mode) .has-cover {
+      --mobile-cover-width: clamp(5.5rem, 28vw, 9rem);
+    }
+
+    :global(.list-mode) .has-cover .post-card-content {
+      width: calc(100% - var(--mobile-cover-width) - 0.75rem) !important;
+    }
+
+    :global(.list-mode) .has-cover .post-card-image {
+      width: var(--mobile-cover-width) !important;
+    }
+
+    :global(.list-mode) .no-cover .post-card-content,
+    :global(.grid-mode) .no-cover .post-card-content {
+      width: 100% !important;
+    }
+
+    :global(.list-mode) .post-card-enter-btn,
+    :global(.grid-mode) .post-card-enter-btn {
+      display: none !important;
+    }
+  }
 </style>

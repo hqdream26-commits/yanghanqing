@@ -53,7 +53,7 @@ const foldOnFilter = collapseAllButFirst;
 ---
 
 <archive-panel
-  class="card-base px-8 py-6"
+  class="card-base px-3 sm:px-6 md:px-8 py-5 md:py-6"
   data-fold={foldOnFilter ? "true" : "false"}
 >
   {/* 筛选头部：默认隐藏，客户端在有筛选时填充并显示 */}
@@ -80,7 +80,7 @@ const foldOnFilter = collapseAllButFirst;
                  hover:bg-(--btn-plain-bg-hover) transition-colors group/yr"
           aria-expanded={collapsed ? "false" : "true"}
         >
-          <div class="w-[15%] md:w-[10%] transition text-2xl font-bold text-right text-75
+          <div class="w-[15%] md:w-[10%] transition text-xl md:text-2xl font-bold text-right text-75
                       group-hover/yr:text-(--primary)">
             {group.year}
           </div>
@@ -106,18 +106,18 @@ const foldOnFilter = collapseAllButFirst;
             <a
               href={getPostUrlBySlug(post.id)}
               aria-label={post.data.title}
-              class="archive-post group btn-plain block! h-10 w-full rounded-lg hover:text-[initial]"
+              class="archive-post group btn-plain block! md:h-10 w-full rounded-lg hover:text-[initial]"
               data-tags={JSON.stringify(post.data.tags || [])}
               data-category={post.data.category || ""}
             >
-              <div class="flex flex-row justify-start items-center h-full">
+              <div class="flex min-h-[44px] md:min-h-0 md:h-full flex-row justify-start items-stretch md:items-center">
                 {/* date */}
-                <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50">
+                <div class="w-[15%] md:w-[10%] shrink-0 self-center transition text-sm text-right text-50">
                   {formatDate(post.data.published)}
                 </div>
 
                 {/* dot and line */}
-                <div class="w-[15%] md:w-[10%] relative dash-line h-full flex items-center">
+                <div class="w-[10%] shrink-0 relative dash-line md:h-full flex items-center">
                   <div class="transition-all mx-auto w-1 h-1 rounded-sm group-hover:h-5
                               bg-[oklch(0.5_0.05_var(--hue))] group-hover:bg-(--primary)
                               outline-4 z-50 outline-(--card-bg)
@@ -126,9 +126,9 @@ const foldOnFilter = collapseAllButFirst;
                 </div>
 
                 {/* post title */}
-                <div class="w-[70%] md:max-w-[65%] md:w-[65%] text-left font-bold
+                <div class="min-w-0 flex-1 md:flex-none md:w-[65%] self-center text-left font-bold
                             group-hover:translate-x-1 transition-all group-hover:text-(--primary)
-                            text-75 pr-8 whitespace-nowrap text-ellipsis overflow-hidden flex items-center gap-2">
+                            text-75 py-2 pr-2 md:py-0 md:pr-8 md:whitespace-nowrap flex items-center gap-2">
                   {post.data.category && (
                     <span class="shrink-0 inline-block text-xs font-medium px-1.5 py-0.5 rounded-sm
                                  bg-[oklch(0.95_0.025_var(--hue))] dark:bg-[oklch(0.25_0.025_var(--hue))]
@@ -137,11 +137,11 @@ const foldOnFilter = collapseAllButFirst;
                       {post.data.category}
                     </span>
                   )}
-                  <span class="truncate">{post.data.title}</span>
+                  <span class="min-w-0 wrap-anywhere md:truncate">{post.data.title}</span>
                 </div>
 
                 {/* tag list */}
-                <div class="hidden md:block md:w-[15%] text-left text-sm transition
+                <div class="hidden md:block md:w-[15%] self-center text-left text-sm transition
                             whitespace-nowrap text-ellipsis overflow-hidden text-30">
                   {formatTag(post.data.tags || [])}
                 </div>
