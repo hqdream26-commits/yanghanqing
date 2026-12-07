@@ -32,7 +32,6 @@
   "public:assets/images/blog-covers/ai-03.webp": "06537607597c074662",
   "public:assets/images/blog-covers/ai-02.webp": "04385c094c6e06384e",
   "public:assets/images/blog-covers/ai-01.webp": "09658804425f03334e",
-  "public:assets/images/projects/鲁遇.png": "a3bdabc4dcc4bfd2c7",
   "public:assets/images/projects/蓝桥杯.jpg": "dfe5eae6ebf0e6e9ed",
   "public:assets/images/projects/程序设计大赛.jpg": "ece6e5ede8e6f2eceb",
   "public:assets/images/projects/智瞳.png": "202631202531121a2c",
@@ -43,14 +42,6 @@
   "public:assets/images/about/wechat.png": "f0edf3f2f5ffdbddf2",
   "public:assets/images/profile/avatar-cat.jpg": "a79184ab8a7ca77a62",
   "public:assets/images/projects/academic/thermal-patent-acceptance.png": "edeeeef6f6f6faf6f6",
-  "public:assets/images/projects/academic/spie-paper-06.png": "f3f3f3f4f4f4fefefe",
-  "public:assets/images/projects/academic/spie-paper-05.png": "ecececefefefefefef",
-  "public:assets/images/projects/academic/spie-paper-04.png": "ecececefefefeeeeee",
-  "public:assets/images/projects/academic/spie-paper-03.png": "ecededeceeeff0f1f1",
-  "public:assets/images/projects/academic/spie-paper-02.png": "f0f0f0f2f2f2eeeeee",
-  "public:assets/images/projects/academic/spie-paper-01.png": "ebebebebebebebebeb",
-  "public:assets/images/projects/academic/ei-proof-02.png": "fdfdfdfdfdfdfefefe",
-  "public:assets/images/projects/academic/ei-proof-01.png": "e8e7e7f6f5f5f1f1f1",
   "public:gallery/travel/cover.webp": "b5a9a1b29d8e8f7d63",
   "public:gallery/travel/07.webp": "6956488c6c53755e4d",
   "public:gallery/travel/06.webp": "45274d5752542f1953",
@@ -72,5 +63,6 @@
   "public:assets/images/wallpapers/yhq-wallpaper-03.webp": "b69693b49492546d4f",
   "public:assets/images/wallpapers/yhq-wallpaper-02.webp": "9ca592a6a89c496e45",
   "public:assets/images/wallpapers/yhq-wallpaper-01.webp": "d1d1ccd7d2c9617973",
-  "public:assets/images/about/wechat-dreamhq.png": "e7e3efedeffceaebf9"
+  "public:assets/images/about/wechat-dreamhq.png": "e7e3efedeffceaebf9",
+  "public:assets/images/projects/longding-award-2026.jpg": "e5e7e8e1e4e6ebeaee"
 }
