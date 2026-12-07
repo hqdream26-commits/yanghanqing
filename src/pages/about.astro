@@ -64,7 +64,7 @@ const jsonLd = buildProfilePage({
 						<strong>Email</strong>
 						<small>{email}</small>
 					</span>
-					<em data-copy-label>悬停复制</em>
+					<em data-copy-label aria-live="polite">点击复制</em>
 				</button>
 
 				<div class="contact-card wechat-card" tabindex="0">
@@ -110,31 +110,9 @@ const jsonLd = buildProfilePage({
 		</div>
 	</div>
 
-	<script is:inline>
-		document.addEventListener("DOMContentLoaded", () => {
-			document.querySelectorAll("[data-copy-email]").forEach((button) => {
-				let copied = false;
-				const label = button.querySelector("[data-copy-label]");
-				const copy = async () => {
-					if (copied) return;
-					copied = true;
-					try {
-						await navigator.clipboard.writeText(button.dataset.copyEmail || "");
-						if (label) label.textContent = "已复制";
-					} catch {
-						if (label) label.textContent = "点击复制";
-					}
-					window.setTimeout(() => {
-						copied = false;
-						if (label) label.textContent = "悬停复制";
-					}, 1600);
-				};
-				button.addEventListener("mouseenter", copy);
-				button.addEventListener("focus", copy);
-				button.addEventListener("click", copy);
-			});
-		});
-	</script>
+	<script>
+  import "@/utils/email-copy";
+</script>
 </MainGridLayout>
 
 <style>
