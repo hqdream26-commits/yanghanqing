@@ -239,6 +239,10 @@ export default defineConfig({
 				// 根据页面开关配置过滤sitemap
 				const url = new URL(page);
 				const pathname = url.pathname;
+				// 旧版入口仅用于跳转，站点地图只收录实际内容页。
+				if (["/anime/", "/albums/", "/moments/", "/compass/"].includes(pathname)) {
+					return false;
+				}
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
 					return false;
 				}
